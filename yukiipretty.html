@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>may sulat ka 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500;1,9..144,650&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#ffd3de;
+    --sky-bottom:#ffe9d8;
+    --ink:#571a33;
+    --ink-soft:#8a4b63;
+    --berry:#e0356b;
+    --berry-deep:#c2265a;
+    --paper:#fff8f2;
+    --shadow:0 14px 34px rgba(194,38,90,.22);
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bottom) 100%);
+    min-height:100dvh;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+  }
+
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0}
+  .blob.one{width:46vmax;height:46vmax;background:#ffc0cf;top:-18vmax;left:-14vmax}
+  .blob.two{width:40vmax;height:40vmax;background:#ffdcc2;bottom:-16vmax;right:-12vmax}
+
+  #hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .float-heart{position:absolute;bottom:-8vh;animation:rise linear forwards;opacity:0}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    10%{opacity:var(--o,.5)}
+    90%{opacity:var(--o,.5)}
+    100%{transform:translateY(-115vh) rotate(var(--r,20deg));opacity:0}
+  }
+
+  main{
+    position:relative;z-index:2;width:100%;max-width:34rem;
+    padding:1.5rem;max-height:100dvh;overflow-y:auto;
+    scrollbar-width:none;
+  }
+  main::-webkit-scrollbar{display:none}
+
+  .screen{display:none;flex-direction:column;align-items:center;gap:1.1rem}
+  .screen.active{display:flex;animation:fadeUp .6s cubic-bezier(.22,1,.36,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  h1{
+    font-family:var(--display);font-weight:650;
+    font-size:clamp(1.9rem,7vw,2.9rem);
+    line-height:1.12;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--berry-deep);position:relative;white-space:nowrap}
+  h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:-.12em;height:.34em;
+    background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2 9 C 25 2, 55 12, 78 6 S 112 3, 118 7" fill="none" stroke="%23e0356b" stroke-width="4" stroke-linecap="round"/></svg>') no-repeat center/100% 100%;
+  }
+  .sub{color:var(--ink-soft);font-size:1.02rem;line-height:1.55}
+  .sub.big{font-size:1.15rem}
+  .huge{font-size:clamp(2.5rem,10vw,3.8rem)}
+  .tiny{font-size:.85rem;color:var(--ink-soft);opacity:.85}
+
+  .btn{
+    font-family:var(--body);border:none;cursor:pointer;user-select:none;
+    border-radius:999px;font-size:1.05rem;font-weight:700;
+    padding:.95rem 2rem;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    touch-action:manipulation;
+  }
+  .btn-primary{background:var(--berry);color:#fff;box-shadow:var(--shadow)}
+  .btn-primary:hover{background:var(--berry-deep);transform:translateY(-2px)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:2px solid rgba(138,75,99,.4)}
+  .btn.sm{font-size:.9rem;padding:.6rem 1.3rem}
+  .btn:focus-visible,.link:focus-visible{outline:3px solid var(--berry-deep);outline-offset:3px}
+  .link{
+    background:none;border:none;cursor:pointer;font-family:var(--body);
+    color:var(--ink-soft);font-size:.92rem;
+    text-decoration:underline dotted;text-underline-offset:4px;
+  }
+
+  /* ---------- envelope ---------- */
+  .env-stage{padding-top:.5rem}
+  .envelope{
+    position:relative;width:min(78vw,290px);aspect-ratio:29/19;
+    cursor:pointer;filter:drop-shadow(0 18px 30px rgba(194,38,90,.25));
+  }
+  .env-body{position:absolute;inset:0;background:linear-gradient(#ffdbe4,#ffc7d5);border-radius:12px;z-index:1}
+  .env-letter{
+    position:absolute;left:5%;right:5%;top:6%;bottom:8%;
+    background:var(--paper);border-radius:8px;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;
+    transition:transform .8s cubic-bezier(.22,1,.36,1) .45s;
+  }
+  .env-letter .heart{font-size:1.9rem}
+  .env-letter .to{font-family:var(--display);font-style:italic;color:var(--ink-soft);font-size:1rem}
+  .env-pocket{
+    position:absolute;inset:0;z-index:3;border-radius:12px;
+    background:linear-gradient(#ffd0dc,#ffbccd);
+    clip-path:polygon(0 22%, 50% 62%, 100% 22%, 100% 100%, 0 100%);
+  }
+  .env-flap{
+    position:absolute;left:0;right:0;top:0;height:55%;z-index:4;
+    background:linear-gradient(#ffc2d1,#ffadc2);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    border-radius:12px 12px 0 0;
+    transform-origin:top;transition:transform .6s ease;
+  }
+  .seal{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;
+    width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ef5c8b,#c2265a);
+    display:grid;place-items:center;font-size:1.35rem;
+    box-shadow:0 4px 10px rgba(87,26,51,.3), inset 0 0 0 4px rgba(255,255,255,.18);
+    transition:opacity .3s ease, transform .3s ease;
+    animation:sealPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes sealPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+  .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+  .envelope.open .env-letter{transform:translateY(-46%)}
+  .envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
+  .hint{animation:hintFloat 1.6s ease-in-out infinite}
+  @keyframes hintFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+  /* ---------- loading ---------- */
+  .load-wrap{width:min(80vw,320px);display:flex;flex-direction:column;gap:.8rem;align-items:center}
+  .bar{
+    width:100%;height:16px;border-radius:999px;overflow:hidden;
+    background:rgba(255,255,255,.55);
+    box-shadow:inset 0 2px 5px rgba(87,26,51,.12);
+  }
+  .bar-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#ff7ba3,var(--berry));
+    transition:width .5s cubic-bezier(.22,1,.36,1);
+  }
+  #load-pct{font-family:var(--display);font-size:1.6rem;font-weight:650}
+  #load-msg{min-height:1.6em}
+
+  /* ---------- question ---------- */
+  .choices{
+    display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center;
+    margin-top:.4rem;min-height:5.5rem;
+  }
+  #btn-yes{
+    font-size:1.25rem;padding:1.05rem 2.6rem;
+    animation:heartbeat 1.6s ease-in-out infinite;
+    transform-origin:center;will-change:transform;
+  }
+  @keyframes heartbeat{
+    0%,100%{transform:scale(var(--grow,1))}
+    12%{transform:scale(calc(var(--grow,1)*1.06))}
+    24%{transform:scale(var(--grow,1))}
+    36%{transform:scale(calc(var(--grow,1)*1.05))}
+    48%{transform:scale(var(--grow,1))}
+  }
+  #btn-no{transition:left .25s cubic-bezier(.22,1,.36,1),top .25s cubic-bezier(.22,1,.36,1),transform .25s ease}
+  #btn-no.surrender{background:var(--berry);color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+
+  .card{
+    background:var(--paper);border-radius:1.4rem;padding:1.3rem 1.4rem;
+    box-shadow:0 10px 30px rgba(87,26,51,.12);max-width:26rem;line-height:1.6;
+  }
+  .reasons{display:flex;flex-direction:column;gap:.7rem;text-align:left}
+  .reasons strong{font-family:var(--display);font-size:1.15rem;color:var(--berry-deep);text-align:center}
+  .reasons ol{margin-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}
+  .reasons .btn{align-self:center}
+
+  /* ---------- activity picker ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.8rem;width:min(88vw,24rem);margin-top:.3rem;
+  }
+  .pick{
+    background:var(--paper);border:none;border-radius:1.1rem;cursor:pointer;
+    padding:1rem .7rem;display:flex;flex-direction:column;gap:.3rem;align-items:center;
+    box-shadow:0 8px 20px rgba(87,26,51,.1);
+    font-family:var(--body);color:var(--ink);font-weight:700;font-size:.95rem;
+    transition:transform .16s ease,box-shadow .16s ease;
+  }
+  .pick:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(194,38,90,.2)}
+  .pick:active{transform:scale(.96)}
+  .pick .em{font-size:2rem}
+  .pick:focus-visible{outline:3px solid var(--berry-deep);outline-offset:3px}
+
+  /* ---------- ticket ---------- */
+  .ticket{
+    position:relative;background:var(--paper);
+    width:min(88vw,22rem);border-radius:14px;
+    box-shadow:0 16px 36px rgba(87,26,51,.18);
+    transform:rotate(-2deg);
+    display:flex;overflow:hidden;text-align:left;
+  }
+  .tape{
+    position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(3deg);
+    width:90px;height:26px;background:rgba(255,169,193,.65);
+    border-left:2px dashed rgba(255,255,255,.7);border-right:2px dashed rgba(255,255,255,.7);
+    z-index:3;
+  }
+  .t-side{
+    background:var(--berry);color:#fff;
+    writing-mode:vertical-rl;text-orientation:mixed;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;letter-spacing:.3em;font-size:.75rem;
+    padding:.9rem .55rem;
+  }
+  .t-main{flex:1;padding:1rem 1.1rem;border-left:2px dashed rgba(138,75,99,.35);display:flex;flex-direction:column;gap:.5rem}
+  .t-label{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--berry-deep)}
+  .t-row{display:flex;flex-direction:column;line-height:1.25}
+  .t-row span{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .t-row b{font-size:1rem}
+  .barcode{
+    height:30px;margin-top:.2rem;border-radius:3px;opacity:.8;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 16px);
+  }
+  .t-note{font-size:.72rem;color:var(--ink-soft);font-style:italic}
+
+  .burst-heart,.trail-heart{position:fixed;z-index:6;pointer-events:none;will-change:transform,opacity}
+
+  .shake{animation:shake .5s ease}
+  @keyframes shake{
+    10%,90%{transform:translateX(-2px)}
+    20%,80%{transform:translateX(3px)}
+    30%,50%,70%{transform:translateX(-5px)}
+    40%,60%{transform:translateX(5px)}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .float-heart,.trail-heart{display:none}
+    #btn-yes,.seal,.hint{animation:none}
+    .screen.active{animation:none}
+    .shake{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob one"></div>
+<div class="blob two"></div>
+<div id="hearts" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- SCREEN 1: the envelope -->
+  <section id="screen-envelope" class="screen active env-stage">
+    <p class="eyebrow">may dumating para sa'yo 💌</p>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buksan ang sulat">
+      <div class="env-body"></div>
+      <div class="env-letter">
+        <span class="heart">💌</span>
+        <span class="to" id="env-to">para sa'yo</span>
+      </div>
+      <div class="env-pocket"></div>
+      <div class="env-flap"></div>
+      <div class="seal">🤍</div>
+    </div>
+    <p class="sub hint">Buksan mo… 👀</p>
+  </section>
+
+  <!-- SCREEN 2: fake loading -->
+  <section id="screen-loading" class="screen">
+    <div class="load-wrap">
+      <span id="load-pct">0%</span>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+      <p class="sub" id="load-msg">…</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: the question -->
+  <section id="screen-question" class="screen">
+    <p class="eyebrow">okay so…</p>
+    <h1 id="question-title">Will you go on a date with me <em>tomorrow</em>? 🌹</h1>
+    <p class="sub" id="question-sub">(Libre kita, promise. 😌)</p>
+    <div class="choices">
+      <button id="btn-yes" class="btn btn-primary">YES! 💖</button>
+      <button id="btn-no" class="btn btn-ghost">No</button>
+    </div>
+    <button id="btn-reasons" class="link">kailangan mo ba ng dahilan? 🤔</button>
+    <div id="reasons-card" class="card reasons" hidden>
+      <strong>3 dahilan para pumayag:</strong>
+      <ol id="reasons-list"></ol>
+      <button id="btn-convinced" class="btn btn-primary sm">Okay, convinced na ako 🙄</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: activity picker -->
+  <section id="screen-activity" class="screen">
+    <h1>Sabi ko na eh!! 🥹💖</h1>
+    <p class="sub" id="activity-sub">Kakape tayo sa NB Lounge bukas ☕ — anong order mo?</p>
+    <div class="grid" id="activity-grid"></div>
+  </section>
+
+  <!-- SCREEN 5: the ticket -->
+  <section id="screen-final" class="screen">
+    <h1 class="huge">YEHEY!!! 🎉</h1>
+    <p id="yes-line" class="sub big"></p>
+    <div class="ticket">
+      <div class="tape"></div>
+      <div class="t-side">ADMIT&nbsp;ONE&nbsp;·&nbsp;💘</div>
+      <div class="t-main">
+        <span class="t-label">Official Coffee Date Ticket</span>
+        <div class="t-row"><span>Para kay</span><b id="t-name">ikaw 😉</b></div>
+        <div class="t-row"><span>Kailan</span><b id="t-when">Bukas</b></div>
+        <div class="t-row"><span>Saan</span><b id="t-where">NB Lounge, Cabuyao ☕</b></div>
+        <div class="t-row"><span>Order mo</span><b id="t-activity">Basta masarap ☕</b></div>
+        <div class="t-row"><span>Dress code</span><b id="t-dress"></b></div>
+        <div class="barcode"></div>
+        <span class="t-note" id="t-note"></span>
+      </div>
+    </div>
+    <p class="tiny">Screenshot mo 'to — 'yan ang ticket mo. 📸</p>
+  </section>
+
+</main>
+
+<script>
+/* ============================================================
+   ✏️ I-EDIT MO 'TO — dito lang lahat ng personalization
+   ============================================================ */
+const CONFIG = {
+  name: "Yuki",
+
+  question: 'Will you go on a date with me <em>tomorrow</em>? 🌹',
+  questionSub: "(May kape, may kwentuhan, libre pa. 😌)",
+
+  // fake loading bar messages (porsyento + sasabihin)
+  loadingSteps: [
+    { p: 14,  t: "Nag-iipon ng lakas ng loob…" },
+    { p: 36,  t: "Nagpa-practice sa salamin… 🪞" },
+    { p: 58,  t: "Kinakabahan pero go lang… 😮‍💨" },
+    { p: 82,  t: "Inaayos ang hair… ✨" },
+    { p: 99,  t: "99%… sandali lang, promise 😅" },
+    { p: 100, t: "Okay. Handa na. 😤" }
+  ],
+
+  // mga sasabihin ng No button bago siya sumuko
+  noLabels: [
+    "Sure ka? 🤨",
+    "Talaga?",
+    "Isipin mo muna ulit 🥺",
+    "Huwag naman ganito 😭",
+    "Last chance na 'to ah 🥹",
+    "Sige na naaaa 😩"
+  ],
+  surrenderLabel: "Fine… YES na rin 😤💕",
+
+  // lalabas pag pinindot ang "kailangan mo ba ng dahilan?"
+  reasons: [
+    "Libre lahat. Pati extra shot mo. 😌",
+    "Magaling akong kumuha ng picture mo (may 47 angles ako).",
+    "Kapag hindi ka sumama, mag-iisa akong magkakape. Malungkot 'yun. 🥺"
+  ],
+
+  // pagpipilian niya pagkatapos ng YES (order niya bukas)
+  activities: [
+    { emoji: "🧋", label: "Iced coffee ako" },
+    { emoji: "🍵", label: "Matcha ako" },
+    { emoji: "🍰", label: "Kape + something sweet" },
+    { emoji: "😌", label: "Ikaw na bahala umorder", ticket: "Surprise order 😉" }
+  ],
+
+  // laman ng ticket sa dulo
+  ticket: {
+    when: "Bukas",
+    where: "NB Lounge, Cabuyao ☕",
+    dressCode: "'Yung pinaka-cute mong smile 😊",
+    note: "Non-refundable 'to ha. Walang cancel-cancel. 😤"
+  },
+
+  yesLine: "Alam ko namang yes 'yan eh. 😏",
+  surrenderLine: "See? Wala ka talagang kawala. 😌💘"
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const screens = {
+  envelope: $("screen-envelope"), loading: $("screen-loading"),
+  question: $("screen-question"), activity: $("screen-activity"),
+  final: $("screen-final")
+};
+const btnYes = $("btn-yes"), btnNo = $("btn-no");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EMOJI = ["💖","💘","💝","💗","🌹","✨","🩷"];
+let surrendered = false;
+
+/* apply config */
+if (CONFIG.name.trim()) $("env-to").textContent = "para kay " + CONFIG.name.trim();
+$("question-title").innerHTML = CONFIG.question;
+$("question-sub").textContent = CONFIG.questionSub;
+$("t-name").textContent = CONFIG.name.trim() || "ikaw 😉";
+$("t-when").textContent = CONFIG.ticket.when;
+$("t-where").textContent = CONFIG.ticket.where;
+$("t-dress").textContent = CONFIG.ticket.dressCode;
+$("t-note").textContent = CONFIG.ticket.note;
+CONFIG.reasons.forEach(r => {
+  const li = document.createElement("li"); li.textContent = r;
+  $("reasons-list").appendChild(li);
+});
+CONFIG.activities.forEach(a => {
+  const b = document.createElement("button");
+  b.className = "pick";
+  b.innerHTML = '<span class="em">' + a.emoji + '</span><span>' + a.label + '</span>';
+  b.addEventListener("click", () => finalize(a));
+  $("activity-grid").appendChild(b);
+});
+
+function show(name){
+  Object.values(screens).forEach(s => s.classList.remove("active"));
+  screens[name].classList.add("active");
+}
+
+/* ---------- tiny sound effects (walang files, generated lang) ---------- */
+let AC = null;
+function audio(){
+  if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  return AC;
+}
+function note(freq, delay, dur, type, vol, slideTo){
+  const ac = audio(); if (!ac) return;
+  const t = ac.currentTime + (delay || 0);
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(vol || .12, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + dur + .05);
+}
+const sndPop     = () => note(320, 0, .12, "sine", .15, 140);
+const sndSparkle = () => { note(880, 0, .15, "triangle", .1); note(1318, .08, .2, "triangle", .1); };
+const sndTada    = () => [523,659,784,1046].forEach((f,i) => note(f, i*.09, .38, "triangle", .12));
+
+/* ---------- ambient floating hearts ---------- */
+function spawnFloatHeart(){
+  if (reduceMotion) return;
+  const h = document.createElement("span");
+  h.className = "float-heart";
+  h.textContent = EMOJI[Math.floor(Math.random()*EMOJI.length)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (14 + Math.random()*22) + "px";
+  h.style.setProperty("--o", (0.25 + Math.random()*0.35).toFixed(2));
+  h.style.setProperty("--r", (Math.random()*60 - 30) + "deg");
+  h.style.animationDuration = (7 + Math.random()*6) + "s";
+  h.addEventListener("animationend", () => h.remove());
+  $("hearts").appendChild(h);
+}
+setInterval(spawnFloatHeart, 750);
+for (let i = 0; i < 5; i++) setTimeout(spawnFloatHeart, i * 300);
+
+/* ---------- heart trail sa daliri/cursor ---------- */
+let lastTrail = 0;
+addEventListener("pointermove", e => {
+  if (reduceMotion) return;
+  const now = performance.now();
+  if (now - lastTrail < 95) return;
+  lastTrail = now;
+  const s = document.createElement("span");
+  s.className = "trail-heart";
+  s.textContent = "🩷";
+  s.style.left = e.clientX + "px";
+  s.style.top = e.clientY + "px";
+  s.style.fontSize = (9 + Math.random()*6) + "px";
+  document.body.appendChild(s);
+  s.animate(
+    [{ transform:"translate(-50%,-50%)", opacity:.8 },
+     { transform:"translate(-50%,-190%) scale(.6)", opacity:0 }],
+    { duration: 650, easing:"ease-out", fill:"forwards" }
+  ).onfinish = () => s.remove();
+});
+
+/* ---------- SCREEN 1 → 2: envelope ---------- */
+function openEnvelope(){
+  const env = $("envelope");
+  if (env.classList.contains("open")) return;
+  env.classList.add("open");
+  sndPop();
+  setTimeout(() => { show("loading"); runLoading(); }, 1300);
+}
+$("envelope").addEventListener("click", openEnvelope);
+$("envelope").addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openEnvelope(); }
+});
+
+/* ---------- SCREEN 2 → 3: fake loading ---------- */
+function runLoading(){
+  const fill = $("bar-fill"), pct = $("load-pct"), msg = $("load-msg");
+  let i = 0;
+  function step(){
+    if (i >= CONFIG.loadingSteps.length){
+      setTimeout(() => show("question"), 600);
+      return;
+    }
+    const s = CONFIG.loadingSteps[i];
+    fill.style.width = s.p + "%";
+    pct.textContent = s.p + "%";
+    msg.textContent = s.t;
+    const wait = (s.p === 99) ? 1400 : 620;   // comedic pause sa 99%
+    i++;
+    setTimeout(step, wait);
+  }
+  step();
+}
+
+/* ---------- SCREEN 3: runaway No ---------- */
+let noCount = 0;
+let yesGrow = 1;
+
+function moveNoRandom(){
+  const pad = 14;
+  const r = btnNo.getBoundingClientRect();
+  btnNo.style.position = "fixed";
+  btnNo.style.left = pad + Math.random() * (window.innerWidth  - r.width  - pad*2) + "px";
+  btnNo.style.top  = pad + Math.random() * (window.innerHeight - r.height - pad*2) + "px";
+}
+function crackAt(x, y){
+  const s = document.createElement("span");
+  s.className = "burst-heart";
+  s.textContent = "💔";
+  s.style.left = x + "px"; s.style.top = y + "px";
+  s.style.fontSize = "18px";
+  document.body.appendChild(s);
+  s.animate(
+    [{ transform:"translate(-50%,-50%)", opacity:1 },
+     { transform:"translate(-50%,-150%) scale(.7)", opacity:0 }],
+    { duration: 700, easing:"ease-out", fill:"forwards" }
+  ).onfinish = () => s.remove();
+}
+function dodge(e, countIt){
+  e.preventDefault();
+  if (btnNo.classList.contains("surrender")) return;
+  const r = btnNo.getBoundingClientRect();
+  crackAt(r.left + r.width/2, r.top);
+  sndPop();
+
+  if (countIt){
+    noCount++;
+    if (noCount > CONFIG.noLabels.length){
+      btnNo.classList.add("surrender");
+      btnNo.textContent = CONFIG.surrenderLabel;
+      btnNo.style.position = ""; btnNo.style.left = ""; btnNo.style.top = ""; btnNo.style.transform = "";
+      return;
+    }
+    btnNo.textContent = CONFIG.noLabels[noCount - 1];
+    yesGrow = Math.min(yesGrow * 1.13, 1.9);
+    btnYes.style.setProperty("--grow", yesGrow);
+    btnNo.style.transform = "scale(" + Math.max(0.55, 1 - noCount * 0.07) + ")";
+  }
+  moveNoRandom();
+}
+btnNo.addEventListener("pointerdown", e => dodge(e, true));
+btnNo.addEventListener("mouseenter", e => { if (!btnNo.classList.contains("surrender")) dodge(e, false); });
+btnNo.addEventListener("click", e => {
+  if (btnNo.classList.contains("surrender")) goYes(true);
+  else e.preventDefault();
+});
+btnYes.addEventListener("click", () => goYes(false));
+
+/* reasons card */
+$("btn-reasons").addEventListener("click", () => {
+  const c = $("reasons-card");
+  c.hidden = !c.hidden;
+});
+$("btn-convinced").addEventListener("click", () => {
+  $("reasons-card").hidden = true;
+  sndSparkle();
+  yesGrow = Math.min(yesGrow * 1.2, 1.9);
+  btnYes.style.setProperty("--grow", yesGrow);
+});
+
+/* ---------- SCREEN 3 → 4 ---------- */
+function goYes(viaSurrender){
+  surrendered = viaSurrender;
+  btnNo.remove();
+  sndSparkle();
+  burst(20);
+  show("activity");
+}
+
+/* ---------- SCREEN 4 → 5 ---------- */
+function finalize(activity){
+  $("t-activity").textContent = activity.ticket || activity.label + " " + activity.emoji;
+  $("yes-line").textContent = surrendered ? CONFIG.surrenderLine : CONFIG.yesLine;
+  show("final");
+  document.title = "she said YES 🥹💖";
+  sndTada();
+  burst(36);
+  setTimeout(() => burst(26), 500);
+  setTimeout(() => burst(26), 1100);
+  const m = $("main");
+  m.classList.add("shake");
+  setTimeout(() => m.classList.remove("shake"), 600);
+}
+
+/* ---------- hearts explosion ---------- */
+function burst(n){
+  if (reduceMotion) n = Math.min(n, 8);
+  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+  for (let i = 0; i < n; i++){
+    const s = document.createElement("span");
+    s.className = "burst-heart";
+    s.textContent = EMOJI[Math.floor(Math.random()*EMOJI.length)];
+    s.style.left = cx + "px"; s.style.top = cy + "px";
+    s.style.fontSize = (16 + Math.random()*26) + "px";
+    document.body.appendChild(s);
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 90 + Math.random() * Math.min(window.innerWidth, window.innerHeight) * 0.42;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 60;
+    s.animate(
+      [{ transform:"translate(-50%,-50%) scale(.4) rotate(0deg)", opacity:1 },
+       { transform:"translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(1.1) rotate(" + (Math.random()*180-90) + "deg)", opacity:0 }],
+      { duration: 1100 + Math.random()*700, easing:"cubic-bezier(.16,.84,.44,1)", fill:"forwards" }
+    ).onfinish = () => s.remove();
+  }
+}
+</script>
+</body>
+</html>
